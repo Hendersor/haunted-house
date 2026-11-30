@@ -11,11 +11,18 @@ A text adventure for the terminal. Explore a haunted house room by room, pick up
 
 ## Getting started
 
-Install the dependencies. uv creates `.venv` and installs the right Python version if needed:
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/).
+2. Install the dependencies. uv creates `.venv` and installs the right Python version if needed:
 
-```
-uv sync
-```
+   ```
+   uv sync
+   ```
+
+3. Activate the local commit-msg hook:
+
+   ```
+   git config core.hooksPath .githooks
+   ```
 
 ## Commands
 
