@@ -48,13 +48,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Level 1: replace these placeholder steps with the real setup,
-      # lint, test, and build commands for the project's stack in block 0.
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Python and dependencies
+        run: uv sync --locked
+
       - name: Lint
-        run: echo "Configure lint for this project's stack"
+        run: uv run ruff check .
+
+      - name: Check formatting
+        run: uv run ruff format --check .
 
       - name: Test
-        run: echo "Configure tests for this project's stack"
-
-      - name: Build
-        run: echo "Configure build for this project's stack"
+        run: uv run pytest

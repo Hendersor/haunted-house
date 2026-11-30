@@ -1,18 +1,34 @@
-# Study project template
+# Haunted House
 
-Base template for study projects. Each new project is created from this repository.
+A text adventure for the terminal. Explore a haunted house room by room, pick up items, use them to open locked doors, and save your game to come back later.
 
-## What it includes
+## Stack
 
-- `CLAUDE.md` with the project context placeholders.
-- `.githooks/` with a commit-msg hook that enforces Conventional Commits and clean commit messages.
-- `.github/workflows/ci.yml` with the base pipeline (level 1).
-- `.github/pull_request_template.md`.
+- Python 3.14
+- [uv](https://docs.astral.sh/uv/) for the virtual environment and dependencies
+- [pytest](https://docs.pytest.org/) for tests
+- [Ruff](https://docs.astral.sh/ruff/) for lint and formatting
 
-## After creating a project from this template
+## Getting started
 
-Activate the local hook in the new clone:
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/).
+2. Install the dependencies. uv creates `.venv` and installs the right Python version if needed:
 
-```
-git config core.hooksPath .githooks
-```
+   ```
+   uv sync
+   ```
+
+3. Activate the local commit-msg hook:
+
+   ```
+   git config core.hooksPath .githooks
+   ```
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| Run the game | `uv run main.py` |
+| Run the tests | `uv run pytest` |
+| Lint | `uv run ruff check .` |
+| Format | `uv run ruff format .` |

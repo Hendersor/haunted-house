@@ -3,6 +3,12 @@ node_modules/
 .venv/
 venv/
 __pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.coverage
+htmlcov/
+*.egg-info/
 
 # Build output
 dist/
