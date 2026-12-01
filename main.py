@@ -38,6 +38,13 @@ def main():
     print(f"Verb: {verb} | Target: {target}")
     print(f"The house echoes backwards: '{target[::-1]}'...")
 
+    has_light = bool(candles)
+    item_here = None
+
+    print(f"Has light: {has_light}")
+    print(f"Item in the hall: {item_here}")
+    print(f"The hall is empty: {item_here is None}")
+
 
 if __name__ == "__main__":
     main()

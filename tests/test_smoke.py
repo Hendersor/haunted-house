@@ -12,3 +12,5 @@ def test_main_shows_title_greeting_and_stats(monkeypatch, capsys):
     assert "Sanity: 87%" in output
     assert "Verb: go | Target: north" in output
     assert "'htron'" in output
+    assert "Has light: True" in output
+    assert "The hall is empty: True" in output
