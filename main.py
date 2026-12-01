@@ -13,7 +13,8 @@ def main():
     print(GAME_TITLE)
     print("=" * 30)
 
-    player_name = input("What is your name? ")
+    player_name = input("What is your name? ").strip().title()
+    initial = player_name[0]
     print(f"Hey, {player_name}. The door slams shut behind you...")
 
     candles, sanity = 3, 100.0
@@ -26,6 +27,16 @@ def main():
 
     print(f"Candles: {candles}")
     print(f"Sanity: {round(sanity)}% (exact: {sanity})")
+
+    print(f"Someone carved the letter '{initial}' on the wall...")
+    print("You are in the hall. A dark corridor leads north.")
+    command = input("> ").strip().lower().replace("walk", "go")
+    words = command.split()
+    verb = words[0]
+    target = words[-1]
+
+    print(f"Verb: {verb} | Target: {target}")
+    print(f"The house echoes backwards: '{target[::-1]}'...")
 
 
 if __name__ == "__main__":
