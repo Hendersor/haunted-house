@@ -16,6 +16,17 @@ def main():
     player_name = input("What is your name? ")
     print(f"Hey, {player_name}. The door slams shut behind you...")
 
+    candles, sanity = 3, 100.0
+
+    extra_candles = int(input("How many extra candles did you bring? "))
+    candles += extra_candles
+
+    print("A cold breeze runs through the hall... ")
+    sanity -= 12.6
+
+    print(f"Candles: {candles}")
+    print(f"Sanity: {round(sanity)}% (exact: {sanity})")
+
 
 if __name__ == "__main__":
     main()
