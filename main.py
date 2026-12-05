@@ -8,6 +8,10 @@ MINUTES_PER_CANDLE = 45
 HALL_DETAILS = ["dusty portraits", "a broken clock", "a cold fireplace"]
 
 
+def normalize_command(raw_command):
+    return raw_command.strip().lower().replace("walk", "go")
+
+
 def main():
     print("=" * 30)
     print(GAME_TITLE)
@@ -37,7 +41,7 @@ def main():
     has_light = bool(candles)
     turns = 0
 
-    while (command := input("> ").strip().lower().replace("walk", "go")) != "quit":
+    while (command := normalize_command(input("> "))) != "quit":
         words = command.split()
         if not words:
             continue
