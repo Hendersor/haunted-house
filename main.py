@@ -1,5 +1,3 @@
-# Haunted House: a text adventure for the terminal
-
 """
 Welcome screen.
 The player enters their name and arrives at the door of the house.
