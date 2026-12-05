@@ -62,3 +62,10 @@ def test_no_light_blocks_movement(monkeypatch, capsys):
     assert "You walk into the dark corridor" not in output
     assert "Turns in the hall: 2" in output
     assert "Your candles won't last long" in output
+
+
+def test_negative_candles_mean_no_light(monkeypatch, capsys):
+    commands = ["go north", "quit"]
+    output = run_game(monkeypatch, capsys, ["ana", "-5", *commands, "boo", "1"])
+    assert "It is pitch black. You cannot move." in output
+    assert "You walk into the dark corridor" not in output

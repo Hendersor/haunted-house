@@ -1,6 +1,6 @@
 """
-Welcome screen.
-The player enters their name and arrives at the door of the house.
+The Haunted House: a text adventure for the terminal.
+The player explores the house by typing commands.
 """
 
 GAME_TITLE = "The Haunted House"
@@ -38,7 +38,7 @@ def main():
     print("You are in the hall. A dark corridor leads north.")
     print("Type 'quit' to stop playing.")
 
-    has_light = bool(candles)
+    has_light = candles > 0
     turns = 0
 
     while (command := normalize_command(input("> "))) != "quit":
@@ -83,7 +83,7 @@ def main():
     print(f"Sanity: {round(sanity, 1)}")
 
     if (light_minutes := candles * MINUTES_PER_CANDLE) < 120:
-        print(f"Your candles won't last long...{light_minutes}m left")
+        print(f"Your candles won't last long... {light_minutes}m left")
     hours = light_minutes // 60
     minutes = light_minutes % 60
     print(f"Your candles will last {hours}h {minutes}m")
