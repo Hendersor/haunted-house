@@ -37,6 +37,17 @@ def test_empty_name_defaults_to_stranger(monkeypatch, capsys):
     assert "You cannot go south. There is only a wall." in output
 
 
+def test_match_handles_look_exit_and_unknown(monkeypatch, capsys):
+    look = run_game(monkeypatch, capsys, ["ana", "0", "look", "boo", "1"])
+    assert "Dusty portraits stare at you" in look
+
+    leave = run_game(monkeypatch, capsys, ["ana", "0", "exit", "boo", "1"])
+    assert "the door is locked" in leave
+
+    unknown = run_game(monkeypatch, capsys, ["ana", "0", "dance wildly", "boo", "1"])
+    assert "You don't know how to 'dance wildly'." in unknown
+
+
 def test_no_light_blocks_movement(monkeypatch, capsys):
     output = run_game(monkeypatch, capsys, ["ana", "-3", "go north", "boo", "1"])
     assert "It is pitch black. You cannot move." in output

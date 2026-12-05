@@ -40,14 +40,18 @@ def main():
     has_light = bool(candles)
     if not has_light:
         print("It is pitch black. You cannot move.")
-    elif verb == "go" and target == "north":
-        print("You walk into the dark corridor...")
-    elif verb == "go":
-        print(f"You cannot go {target}. There is only a wall.")
-    elif verb == "look":
-        pass
     else:
-        print(f"You don't know how to {verb}.")
+        match words:
+            case ["go", "north"]:
+                print("You walk into the dark corridor...")
+            case ["go", direction]:
+                print(f"You cannot go {direction}. There is only a wall.")
+            case ["look"]:
+                print("Dusty portraits stare at you from the walls.")
+            case ["quit" | "exit"]:
+                print("You try to leave, but the door is locked.")
+            case _:
+                print(f"You don't know how to '{command}'.")
 
     item_here = None
 
