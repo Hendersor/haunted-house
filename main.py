@@ -4,6 +4,7 @@ The player enters their name and arrives at the door of the house.
 """
 
 GAME_TITLE = "The Haunted House"
+MINUTES_PER_CANDLE = 45
 
 
 def main():
@@ -11,7 +12,7 @@ def main():
     print(GAME_TITLE)
     print("=" * 30)
 
-    player_name = input("What is your name? ").strip().title()
+    player_name = input("What is your name? ").strip().title() or "Stranger"
     initial = player_name[0]
     print(f"Hey, {player_name}. The door slams shut behind you...")
 
@@ -37,6 +38,17 @@ def main():
     print(f"The house echoes backwards: '{target[::-1]}'...")
 
     has_light = bool(candles)
+    if not has_light:
+        print("It is pitch black. You cannot move.")
+    elif verb == "go" and target == "north":
+        print("You walk into the dark corridor...")
+    elif verb == "go":
+        print(f"You cannot go {target}. There is only a wall.")
+    elif verb == "look":
+        pass
+    else:
+        print(f"You don't know how to {verb}.")
+
     item_here = None
 
     print(f"Has light: {has_light}")
@@ -50,6 +62,15 @@ def main():
     scared_level = float(input("How scared are you? (0-10): "))
     sanity -= scared_level
     print(f"Sanity: {round(sanity, 1)}")
+
+    if (light_minutes := candles * MINUTES_PER_CANDLE) < 120:
+        print(f"Your candles won't last long...{light_minutes}m left")
+    hours = light_minutes // 60
+    minutes = light_minutes % 60
+    print(f"Your candles will last {hours}h {minutes}m")
+
+    sanity *= 0.9
+    print(f"Your house drains you: Sanity: {round(sanity, 1)}")
 
 
 if __name__ == "__main__":
