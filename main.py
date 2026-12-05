@@ -29,29 +29,35 @@ def main():
 
     print(f"Someone carved the letter '{initial}' on the wall...")
     print("You are in the hall. A dark corridor leads north.")
-    command = input("> ").strip().lower().replace("walk", "go")
-    words = command.split()
-    verb = words[0]
-    target = words[-1]
-
-    print(f"Verb: {verb} | Target: {target}")
-    print(f"The house echoes backwards: '{target[::-1]}'...")
+    print("Type 'quit' to stop playing.")
 
     has_light = bool(candles)
-    if not has_light:
-        print("It is pitch black. You cannot move.")
-    else:
-        match words:
-            case ["go", "north"]:
-                print("You walk into the dark corridor...")
-            case ["go", direction]:
-                print(f"You cannot go {direction}. There is only a wall.")
-            case ["look"]:
-                print("Dusty portraits stare at you from the walls.")
-            case ["quit" | "exit"]:
-                print("You try to leave, but the door is locked.")
-            case _:
-                print(f"You don't know how to '{command}'.")
+    turns = 0
+
+    while (command := input("> ").strip().lower().replace("walk", "go")) != "quit":
+        words = command.split()
+        if not words:
+            continue
+
+        turns += 1
+
+        if not has_light:
+            print("It is pitch black. You cannot move.")
+        else:
+            match words:
+                case ["go", "north"]:
+                    print("You walk into the dark corridor...")
+                    break
+                case ["go", direction]:
+                    print(f"You cannot go {direction}. There is only a wall.")
+                case ["look"]:
+                    print("Dusty portraits stare at you from the walls.")
+                case ["exit"]:
+                    print("You try to leave, but the door is locked.")
+                case _:
+                    print(f"You don't know how to '{command}'.")
+
+    print(f"Turns in the hall: {turns}")
 
     item_here = None
 
