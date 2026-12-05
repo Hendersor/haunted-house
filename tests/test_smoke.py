@@ -22,6 +22,7 @@ def test_main_shows_title_greeting_and_stats(monkeypatch, capsys):
     assert "The hall is empty: True" in output
     assert "Did you speak: True" in output
     assert "Sanity: 80.2" in output
+    assert "Your candles will last 3h 45m" in output
 
 
 def test_ghost_name_and_silent_whisper(monkeypatch, capsys):

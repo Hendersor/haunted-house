@@ -4,6 +4,7 @@ The player enters their name and arrives at the door of the house.
 """
 
 GAME_TITLE = "The Haunted House"
+MINUTES_PER_CANDLE = 45
 
 
 def main():
@@ -50,6 +51,14 @@ def main():
     scared_level = float(input("How scared are you? (0-10): "))
     sanity -= scared_level
     print(f"Sanity: {round(sanity, 1)}")
+
+    light_minutes = candles * MINUTES_PER_CANDLE
+    hours = light_minutes // 60
+    minutes = light_minutes % 60
+    print(f"Your candles will last {hours}h {minutes}m")
+
+    sanity *= 0.9
+    print(f"Your house drains you: Sanity: {round(sanity, 1)}")
 
 
 if __name__ == "__main__":
