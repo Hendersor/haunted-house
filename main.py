@@ -5,6 +5,7 @@ The player enters their name and arrives at the door of the house.
 
 GAME_TITLE = "The Haunted House"
 MINUTES_PER_CANDLE = 45
+HALL_DETAILS = ["dusty portraits", "a broken clock", "a cold fireplace"]
 
 
 def main():
@@ -20,6 +21,8 @@ def main():
 
     extra_candles = int(input("How many extra candles did you bring? "))
     candles += extra_candles
+    for candle_number in range(1, candles + 1):
+        print(f"You light candle {candle_number}...")
 
     print("A cold breeze runs through the hall... ")
     sanity -= 12.6
@@ -51,7 +54,9 @@ def main():
                 case ["go", direction]:
                     print(f"You cannot go {direction}. There is only a wall.")
                 case ["look"]:
-                    print("Dusty portraits stare at you from the walls.")
+                    print("You look around and see:")
+                    for detail in HALL_DETAILS:
+                        print(f"  - {detail}")
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:
