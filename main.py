@@ -45,6 +45,14 @@ def main():
     print(f"Item in the hall: {item_here}")
     print(f"The hall is empty: {item_here is None}")
 
+    whisper = input("Whisper something to the ghost: ").strip()
+    print(f"Did you speak: {bool(whisper)}")
+    ghost_name = player_name.upper().replace("O", "0")[::-1]
+    print(f"Your ghost name is {ghost_name}")
+    scared_level = float(input("How scared are you? (0-10): "))
+    sanity -= scared_level
+    print(f"Sanity: {round(sanity, 1)}")
+
 
 if __name__ == "__main__":
     main()
