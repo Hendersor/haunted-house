@@ -60,6 +60,7 @@ def main():
     print(f"Someone carved the letter '{initial}' on the wall...")
     current_room = "hall"
     inventory = set()
+    history = []
     print(ROOMS[current_room]["description"])
     print("Type 'quit' to stop playing.")
 
@@ -72,6 +73,7 @@ def main():
             continue
 
         turns += 1
+        history.append(command)
 
         if not has_light:
             print("It is pitch black. You cannot move.")
@@ -108,12 +110,17 @@ def main():
                         print("You carry nothing.")
                     for item in sorted(inventory):
                         print(f"  - {item}")
+                case ["history"]:
+                    print(f"Your last commands ({len(history)} in total):")
+                    for past_command in history[-5:]:
+                        print(f"  - {past_command}")
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:
                     print(f"You don't know how to '{command}'.")
 
     print(f"Turns in the house: {turns}")
+    print(f"You looked around {history.count('look')} times.")
 
     item_here = None
 

@@ -114,3 +114,12 @@ def test_negative_candles_mean_no_light(monkeypatch, capsys):
     output = run_game(monkeypatch, capsys, ["ana", "-5", *commands, "boo", "1"])
     assert "It is pitch black. You cannot move." in output
     assert CORRIDOR not in output
+
+
+def test_history_shows_last_five_commands(monkeypatch, capsys):
+    commands = ["look", "go east", "look", "take key", "go west", "go north", "history"]
+    output = run_game(monkeypatch, capsys, ["ana", "0", *commands, "quit", "boo", "1"])
+    assert "Your last commands (7 in total):" in output
+    assert "  - take key\n  - go west\n  - go north\n  - history" in output
+    assert "  - go east\n" not in output.split("Your last commands")[1]
+    assert "You looked around 2 times." in output
