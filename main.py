@@ -9,18 +9,22 @@ ROOMS = {
     "hall": {
         "description": "A cold hall. Dusty portraits stare at you.",
         "exits": {"north": "corridor", "east": "kitchen"},
+        "items": set(),
     },
     "corridor": {
         "description": "A narrow corridor. The floor creaks under your feet.",
         "exits": {"south": "hall", "north": "library"},
+        "items": {"candle"},
     },
     "kitchen": {
         "description": "An old kitchen. Something moved in the sink.",
         "exits": {"west": "hall"},
+        "items": {"key"},
     },
     "library": {
         "description": "Shelves full of books that whisper as you pass.",
         "exits": {"south": "corridor"},
+        "items": {"book"},
     },
 }
 
@@ -53,6 +57,7 @@ def main():
 
     print(f"Someone carved the letter '{initial}' on the wall...")
     current_room = "hall"
+    inventory = set()
     print(ROOMS[current_room]["description"])
     print("Type 'quit' to stop playing.")
 
@@ -83,6 +88,21 @@ def main():
                     exits = ROOMS[current_room]["exits"]
                     for exit_direction, room_name in exits.items():
                         print(f"  - {exit_direction}: {room_name}")
+                    for item in sorted(ROOMS[current_room]["items"]):
+                        print(f"You see a {item} here.")
+                case ["take", item]:
+                    room_items = ROOMS[current_room]["items"]
+                    if item in room_items:
+                        room_items.remove(item)
+                        inventory.add(item)
+                        print(f"You take the {item}.")
+                    else:
+                        print(f"There is no {item} here.")
+                case ["inventory"]:
+                    if not inventory:
+                        print("You carry nothing.")
+                    for item in sorted(inventory):
+                        print(f"  - {item}")
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:

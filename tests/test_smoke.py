@@ -1,3 +1,5 @@
+import copy
+
 from main import GAME_TITLE, ROOMS, main
 
 HALL = ROOMS["hall"]["description"]
@@ -7,6 +9,7 @@ KITCHEN = ROOMS["kitchen"]["description"]
 
 
 def run_game(monkeypatch, capsys, answers):
+    monkeypatch.setattr("main.ROOMS", copy.deepcopy(ROOMS))
     answer_iterator = iter(answers)
     monkeypatch.setattr("builtins.input", lambda prompt: next(answer_iterator))
     main()
@@ -56,6 +59,22 @@ def test_player_walks_through_the_house(monkeypatch, capsys):
 def test_look_lists_room_and_exits(monkeypatch, capsys):
     output = run_game(monkeypatch, capsys, ["ana", "0", "look", "quit", "boo", "1"])
     assert f"{HALL}\nExits:\n  - north: corridor\n  - east: kitchen" in output
+
+
+def test_take_moves_item_to_inventory(monkeypatch, capsys):
+    commands = ["inventory", "go east", "take key", "take key", "inventory"]
+    output = run_game(monkeypatch, capsys, ["ana", "0", *commands, "quit", "boo", "1"])
+    assert "You carry nothing." in output
+    assert "You take the key." in output
+    assert "There is no key here." in output
+    assert "  - key" in output
+
+
+def test_each_game_starts_with_items_in_place(monkeypatch, capsys):
+    commands = ["go east", "take key", "quit"]
+    run_game(monkeypatch, capsys, ["ana", "0", *commands, "boo", "1"])
+    output = run_game(monkeypatch, capsys, ["ana", "0", *commands, "boo", "1"])
+    assert "You take the key." in output
 
 
 def test_loop_handles_empty_exit_and_unknown_commands(monkeypatch, capsys):
