@@ -5,7 +5,24 @@ The player explores the house by typing commands.
 
 GAME_TITLE = "The Haunted House"
 MINUTES_PER_CANDLE = 45
-HALL_DETAILS = ["dusty portraits", "a broken clock", "a cold fireplace"]
+ROOMS = {
+    "hall": {
+        "description": "A cold hall. Dusty portraits stare at you.",
+        "exits": {"north": "corridor", "east": "kitchen"},
+    },
+    "corridor": {
+        "description": "A narrow corridor. The floor creaks under your feet.",
+        "exits": {"south": "hall", "north": "library"},
+    },
+    "kitchen": {
+        "description": "An old kitchen. Something moved in the sink.",
+        "exits": {"west": "hall"},
+    },
+    "library": {
+        "description": "Shelves full of books that whisper as you pass.",
+        "exits": {"south": "corridor"},
+    },
+}
 
 
 def normalize_command(raw_command):
@@ -35,7 +52,8 @@ def main():
     print(f"Sanity: {round(sanity)}% (exact: {sanity})")
 
     print(f"Someone carved the letter '{initial}' on the wall...")
-    print("You are in the hall. A dark corridor leads north.")
+    current_room = "hall"
+    print(ROOMS[current_room]["description"])
     print("Type 'quit' to stop playing.")
 
     has_light = candles > 0
@@ -52,21 +70,25 @@ def main():
             print("It is pitch black. You cannot move.")
         else:
             match words:
-                case ["go", "north"]:
-                    print("You walk into the dark corridor...")
-                    break
                 case ["go", direction]:
-                    print(f"You cannot go {direction}. There is only a wall.")
+                    next_room = ROOMS[current_room]["exits"].get(direction)
+                    if next_room is None:
+                        print(f"You cannot go {direction}. There is only a wall.")
+                    else:
+                        current_room = next_room
+                        print(ROOMS[current_room]["description"])
                 case ["look"]:
-                    print("You look around and see:")
-                    for detail in HALL_DETAILS:
-                        print(f"  - {detail}")
+                    print(ROOMS[current_room]["description"])
+                    print("Exits:")
+                    exits = ROOMS[current_room]["exits"]
+                    for exit_direction, room_name in exits.items():
+                        print(f"  - {exit_direction}: {room_name}")
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:
                     print(f"You don't know how to '{command}'.")
 
-    print(f"Turns in the hall: {turns}")
+    print(f"Turns in the house: {turns}")
 
     item_here = None
 
