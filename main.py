@@ -5,7 +5,30 @@ The player explores the house by typing commands.
 
 GAME_TITLE = "The Haunted House"
 MINUTES_PER_CANDLE = 45
-HALL_DETAILS = ["dusty portraits", "a broken clock", "a cold fireplace"]
+ROOMS = {
+    "hall": {
+        "description": "A cold hall. Dusty portraits stare at you.",
+        "exits": {"north": "corridor", "east": "kitchen"},
+        "items": set(),
+    },
+    "corridor": {
+        "description": "A narrow corridor. The floor creaks under your feet.",
+        "exits": {"south": "hall", "north": "library"},
+        "items": {"candle"},
+    },
+    "kitchen": {
+        "description": "An old kitchen. Something moved in the sink.",
+        "exits": {"west": "hall"},
+        "items": {"key"},
+    },
+    "library": {
+        "description": "Shelves full of books that whisper as you pass.",
+        "exits": {"south": "corridor"},
+        "items": {"book"},
+    },
+}
+
+LOCKED_DOORS = {("corridor", "north"): "key"}
 
 
 def normalize_command(raw_command):
@@ -35,7 +58,10 @@ def main():
     print(f"Sanity: {round(sanity)}% (exact: {sanity})")
 
     print(f"Someone carved the letter '{initial}' on the wall...")
-    print("You are in the hall. A dark corridor leads north.")
+    current_room = "hall"
+    inventory = set()
+    history = []
+    print(ROOMS[current_room]["description"])
     print("Type 'quit' to stop playing.")
 
     has_light = candles > 0
@@ -47,32 +73,54 @@ def main():
             continue
 
         turns += 1
+        history.append(command)
 
         if not has_light:
             print("It is pitch black. You cannot move.")
         else:
             match words:
-                case ["go", "north"]:
-                    print("You walk into the dark corridor...")
-                    break
                 case ["go", direction]:
-                    print(f"You cannot go {direction}. There is only a wall.")
+                    next_room = ROOMS[current_room]["exits"].get(direction)
+                    required_item = LOCKED_DOORS.get((current_room, direction))
+                    if next_room is None:
+                        print(f"You cannot go {direction}. There is only a wall.")
+                    elif required_item and required_item not in inventory:
+                        print(f"The door is locked. You need a {required_item}.")
+                    else:
+                        current_room = next_room
+                        print(ROOMS[current_room]["description"])
                 case ["look"]:
-                    print("You look around and see:")
-                    for detail in HALL_DETAILS:
-                        print(f"  - {detail}")
+                    print(ROOMS[current_room]["description"])
+                    print("Exits:")
+                    exits = ROOMS[current_room]["exits"]
+                    for exit_direction, room_name in exits.items():
+                        print(f"  - {exit_direction}: {room_name}")
+                    for visible_item in sorted(ROOMS[current_room]["items"]):
+                        print(f"You see a {visible_item} here.")
+                case ["take", item]:
+                    room_items = ROOMS[current_room]["items"]
+                    if item in room_items:
+                        room_items.remove(item)
+                        inventory.add(item)
+                        print(f"You take the {item}.")
+                    else:
+                        print(f"There is no {item} here.")
+                case ["inventory"]:
+                    if not inventory:
+                        print("You carry nothing.")
+                    for carried_item in sorted(inventory):
+                        print(f"  - {carried_item}")
+                case ["history"]:
+                    print(f"Your last commands ({len(history)} in total):")
+                    for past_command in history[-5:]:
+                        print(f"  - {past_command}")
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:
                     print(f"You don't know how to '{command}'.")
 
-    print(f"Turns in the hall: {turns}")
-
-    item_here = None
-
-    print(f"Has light: {has_light}")
-    print(f"Item in the hall: {item_here}")
-    print(f"The hall is empty: {item_here is None}")
+    print(f"Turns in the house: {turns}")
+    print(f"You looked around {history.count('look')} times.")
 
     whisper = input("Whisper something to the ghost: ").strip()
     print(f"Did you speak: {bool(whisper)}")
