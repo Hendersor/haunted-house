@@ -95,8 +95,8 @@ def main():
                     exits = ROOMS[current_room]["exits"]
                     for exit_direction, room_name in exits.items():
                         print(f"  - {exit_direction}: {room_name}")
-                    for item in sorted(ROOMS[current_room]["items"]):
-                        print(f"You see a {item} here.")
+                    for visible_item in sorted(ROOMS[current_room]["items"]):
+                        print(f"You see a {visible_item} here.")
                 case ["take", item]:
                     room_items = ROOMS[current_room]["items"]
                     if item in room_items:
@@ -108,8 +108,8 @@ def main():
                 case ["inventory"]:
                     if not inventory:
                         print("You carry nothing.")
-                    for item in sorted(inventory):
-                        print(f"  - {item}")
+                    for carried_item in sorted(inventory):
+                        print(f"  - {carried_item}")
                 case ["history"]:
                     print(f"Your last commands ({len(history)} in total):")
                     for past_command in history[-5:]:
@@ -121,12 +121,6 @@ def main():
 
     print(f"Turns in the house: {turns}")
     print(f"You looked around {history.count('look')} times.")
-
-    item_here = None
-
-    print(f"Has light: {has_light}")
-    print(f"Item in the hall: {item_here}")
-    print(f"The hall is empty: {item_here is None}")
 
     whisper = input("Whisper something to the ghost: ").strip()
     print(f"Did you speak: {bool(whisper)}")

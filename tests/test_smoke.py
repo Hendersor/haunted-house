@@ -26,7 +26,6 @@ def test_main_shows_title_greeting_and_stats(monkeypatch, capsys):
     assert "Candles: 5" in output
     assert "Sanity: 87%" in output
     assert CORRIDOR in output
-    assert "Has light: True" in output
     assert "Did you speak: True" in output
     assert "Sanity: 80.2" in output
     assert "Your candles will last 3h 45m" in output
