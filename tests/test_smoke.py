@@ -47,13 +47,28 @@ def test_empty_name_defaults_to_stranger(monkeypatch, capsys):
 
 
 def test_player_walks_through_the_house(monkeypatch, capsys):
-    commands = ["go north", "go north", "go west", "go south", "go south", "go east"]
+    commands = ["go north", "go west", "go south", "go east"]
     output = run_game(monkeypatch, capsys, ["ana", "0", *commands, "quit", "boo", "1"])
-    assert output.count(CORRIDOR) == 2
-    assert LIBRARY in output
+    assert CORRIDOR in output
     assert "You cannot go west. There is only a wall." in output
     assert KITCHEN in output
-    assert "Turns in the house: 6" in output
+    assert "Turns in the house: 4" in output
+
+
+def test_library_door_needs_the_key(monkeypatch, capsys):
+    commands = [
+        "go north",
+        "go north",
+        "go south",
+        "go east",
+        "take key",
+        "go west",
+        "go north",
+        "go north",
+    ]
+    output = run_game(monkeypatch, capsys, ["ana", "0", *commands, "quit", "boo", "1"])
+    assert output.count("The door is locked. You need a key.") == 1
+    assert output.index("You take the key.") < output.index(LIBRARY)
 
 
 def test_look_lists_room_and_exits(monkeypatch, capsys):

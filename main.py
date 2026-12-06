@@ -28,6 +28,8 @@ ROOMS = {
     },
 }
 
+LOCKED_DOORS = {("corridor", "north"): "key"}
+
 
 def normalize_command(raw_command):
     return raw_command.strip().lower().replace("walk", "go")
@@ -77,8 +79,11 @@ def main():
             match words:
                 case ["go", direction]:
                     next_room = ROOMS[current_room]["exits"].get(direction)
+                    required_item = LOCKED_DOORS.get((current_room, direction))
                     if next_room is None:
                         print(f"You cannot go {direction}. There is only a wall.")
+                    elif required_item and required_item not in inventory:
+                        print(f"The door is locked. You need a {required_item}.")
                     else:
                         current_room = next_room
                         print(ROOMS[current_room]["description"])
