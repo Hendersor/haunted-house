@@ -35,6 +35,52 @@ def normalize_command(raw_command):
     return raw_command.strip().lower().replace("walk", "go")
 
 
+def describe_room(room_name):
+    room = ROOMS[room_name]
+    print(room["description"])
+    print("Exits:")
+    for exit_direction, next_room in room["exits"].items():
+        print(f"  - {exit_direction}: {next_room}")
+    for visible_item in sorted(room["items"]):
+        print(f"You see a {visible_item} here.")
+
+
+def move(current_room, direction, inventory):
+    next_room = ROOMS[current_room]["exits"].get(direction)
+    required_item = LOCKED_DOORS.get((current_room, direction))
+    if next_room is None:
+        print(f"You cannot go {direction}. There is only a wall.")
+        return current_room
+    if required_item is not None and required_item not in inventory:
+        print(f"The door is locked. You need a {required_item}.")
+        return current_room
+    print(ROOMS[next_room]["description"])
+    return next_room
+
+
+def take_item(room_name, item, inventory):
+    room_items = ROOMS[room_name]["items"]
+    if item not in room_items:
+        print(f"There is no {item} here.")
+        return
+    room_items.remove(item)
+    inventory.add(item)
+    print(f"You take the {item}.")
+
+
+def show_inventory(inventory):
+    if not inventory:
+        print("You carry nothing.")
+    for carried_item in sorted(inventory):
+        print(f"  - {carried_item}")
+
+
+def show_history(history, limit=5):
+    print(f"Your last commands ({len(history)} in total):")
+    for past_command in history[-limit:]:
+        print(f"  - {past_command}")
+
+
 def main():
     print("=" * 30)
     print(GAME_TITLE)
@@ -80,40 +126,15 @@ def main():
         else:
             match words:
                 case ["go", direction]:
-                    next_room = ROOMS[current_room]["exits"].get(direction)
-                    required_item = LOCKED_DOORS.get((current_room, direction))
-                    if next_room is None:
-                        print(f"You cannot go {direction}. There is only a wall.")
-                    elif required_item and required_item not in inventory:
-                        print(f"The door is locked. You need a {required_item}.")
-                    else:
-                        current_room = next_room
-                        print(ROOMS[current_room]["description"])
+                    current_room = move(current_room, direction, inventory)
                 case ["look"]:
-                    print(ROOMS[current_room]["description"])
-                    print("Exits:")
-                    exits = ROOMS[current_room]["exits"]
-                    for exit_direction, room_name in exits.items():
-                        print(f"  - {exit_direction}: {room_name}")
-                    for visible_item in sorted(ROOMS[current_room]["items"]):
-                        print(f"You see a {visible_item} here.")
+                    describe_room(current_room)
                 case ["take", item]:
-                    room_items = ROOMS[current_room]["items"]
-                    if item in room_items:
-                        room_items.remove(item)
-                        inventory.add(item)
-                        print(f"You take the {item}.")
-                    else:
-                        print(f"There is no {item} here.")
+                    take_item(current_room, item, inventory)
                 case ["inventory"]:
-                    if not inventory:
-                        print("You carry nothing.")
-                    for carried_item in sorted(inventory):
-                        print(f"  - {carried_item}")
+                    show_inventory(inventory)
                 case ["history"]:
-                    print(f"Your last commands ({len(history)} in total):")
-                    for past_command in history[-5:]:
-                        print(f"  - {past_command}")
+                    show_history(history)
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:
