@@ -1,4 +1,5 @@
-from main import make_lock, normalize_command
+from haunted_house.commands import normalize_command
+from haunted_house.rooms import make_lock
 
 
 def test_normalize_command_cleans_space_and_case():

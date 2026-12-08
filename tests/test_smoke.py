@@ -1,4 +1,5 @@
-from main import GAME_TITLE, ROOMS, main, new_game
+from haunted_house.game import GAME_TITLE, main
+from haunted_house.rooms import ROOMS, new_game
 
 HALL = ROOMS["hall"]["description"]
 CORRIDOR = ROOMS["corridor"]["description"]
