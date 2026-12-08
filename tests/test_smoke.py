@@ -1,6 +1,5 @@
-import copy
-
-from main import GAME_TITLE, ROOMS, main
+from haunted_house.game import GAME_TITLE, main
+from haunted_house.rooms import ROOMS, new_game
 
 HALL = ROOMS["hall"]["description"]
 CORRIDOR = ROOMS["corridor"]["description"]
@@ -9,7 +8,6 @@ KITCHEN = ROOMS["kitchen"]["description"]
 
 
 def run_game(monkeypatch, capsys, answers):
-    monkeypatch.setattr("main.ROOMS", copy.deepcopy(ROOMS))
     answer_iterator = iter(answers)
     monkeypatch.setattr("builtins.input", lambda prompt: next(answer_iterator))
     main()
@@ -66,7 +64,7 @@ def test_library_door_needs_the_key(monkeypatch, capsys):
         "go north",
     ]
     output = run_game(monkeypatch, capsys, ["ana", "0", *commands, "quit", "boo", "1"])
-    assert output.count("The door is locked. You need a key.") == 1
+    assert output.count("The door is locked. Something must open it.") == 1
     assert output.index("You take the key.") < output.index(LIBRARY)
 
 
@@ -89,6 +87,16 @@ def test_each_game_starts_with_items_in_place(monkeypatch, capsys):
     run_game(monkeypatch, capsys, ["ana", "0", *commands, "boo", "1"])
     output = run_game(monkeypatch, capsys, ["ana", "0", *commands, "boo", "1"])
     assert "You take the key." in output
+    assert "key" in ROOMS["kitchen"]["items"]
+
+
+def test_new_game_copies_rooms_instead_of_sharing_them():
+    state = new_game()
+    state["rooms"]["kitchen"]["items"].remove("key")
+    assert "key" in ROOMS["kitchen"]["items"]
+    assert state["current_room"] == "hall"
+    assert state["inventory"] == set()
+    assert state["history"] == []
 
 
 def test_loop_handles_empty_exit_and_unknown_commands(monkeypatch, capsys):
