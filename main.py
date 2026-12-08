@@ -3,6 +3,8 @@ The Haunted House: a text adventure for the terminal.
 The player explores the house by typing commands.
 """
 
+import copy
+
 GAME_TITLE = "The Haunted House"
 MINUTES_PER_CANDLE = 45
 ROOMS = {
@@ -31,12 +33,21 @@ ROOMS = {
 LOCKED_DOORS = {("corridor", "north"): "key"}
 
 
+def new_game():
+    return {
+        "rooms": copy.deepcopy(ROOMS),
+        "current_room": "hall",
+        "inventory": set(),
+        "history": [],
+    }
+
+
 def normalize_command(raw_command):
     return raw_command.strip().lower().replace("walk", "go")
 
 
-def describe_room(room_name):
-    room = ROOMS[room_name]
+def describe_room(state):
+    room = state["rooms"][state["current_room"]]
     print(room["description"])
     print("Exits:")
     for exit_direction, next_room in room["exits"].items():
@@ -45,26 +56,27 @@ def describe_room(room_name):
         print(f"You see a {visible_item} here.")
 
 
-def move(current_room, direction, inventory):
-    next_room = ROOMS[current_room]["exits"].get(direction)
+def move(state, direction):
+    current_room = state["current_room"]
+    next_room = state["rooms"][current_room]["exits"].get(direction)
     required_item = LOCKED_DOORS.get((current_room, direction))
     if next_room is None:
         print(f"You cannot go {direction}. There is only a wall.")
-        return current_room
-    if required_item is not None and required_item not in inventory:
+        return
+    if required_item is not None and required_item not in state["inventory"]:
         print(f"The door is locked. You need a {required_item}.")
-        return current_room
-    print(ROOMS[next_room]["description"])
-    return next_room
+        return
+    state["current_room"] = next_room
+    print(state["rooms"][next_room]["description"])
 
 
-def take_item(room_name, item, inventory):
-    room_items = ROOMS[room_name]["items"]
+def take_item(state, item):
+    room_items = state["rooms"][state["current_room"]]["items"]
     if item not in room_items:
         print(f"There is no {item} here.")
         return
     room_items.remove(item)
-    inventory.add(item)
+    state["inventory"].add(item)
     print(f"You take the {item}.")
 
 
@@ -104,10 +116,8 @@ def main():
     print(f"Sanity: {round(sanity)}% (exact: {sanity})")
 
     print(f"Someone carved the letter '{initial}' on the wall...")
-    current_room = "hall"
-    inventory = set()
-    history = []
-    print(ROOMS[current_room]["description"])
+    state = new_game()
+    print(state["rooms"][state["current_room"]]["description"])
     print("Type 'quit' to stop playing.")
 
     has_light = candles > 0
@@ -119,29 +129,29 @@ def main():
             continue
 
         turns += 1
-        history.append(command)
+        state["history"].append(command)
 
         if not has_light:
             print("It is pitch black. You cannot move.")
         else:
             match words:
                 case ["go", direction]:
-                    current_room = move(current_room, direction, inventory)
+                    move(state, direction)
                 case ["look"]:
-                    describe_room(current_room)
+                    describe_room(state)
                 case ["take", item]:
-                    take_item(current_room, item, inventory)
+                    take_item(state, item)
                 case ["inventory"]:
-                    show_inventory(inventory)
+                    show_inventory(state["inventory"])
                 case ["history"]:
-                    show_history(history)
+                    show_history(state["history"])
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:
                     print(f"You don't know how to '{command}'.")
 
     print(f"Turns in the house: {turns}")
-    print(f"You looked around {history.count('look')} times.")
+    print(f"You looked around {state['history'].count('look')} times.")
 
     whisper = input("Whisper something to the ghost: ").strip()
     print(f"Did you speak: {bool(whisper)}")
