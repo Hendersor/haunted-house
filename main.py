@@ -30,7 +30,12 @@ ROOMS = {
     },
 }
 
-LOCKED_DOORS = {("corridor", "north"): "key"}
+
+def make_lock(required_item):
+    return lambda inventory: required_item in inventory
+
+
+LOCKED_DOORS = {("corridor", "north"): make_lock("key")}
 
 
 def new_game():
@@ -59,12 +64,12 @@ def describe_room(state):
 def move(state, direction):
     current_room = state["current_room"]
     next_room = state["rooms"][current_room]["exits"].get(direction)
-    required_item = LOCKED_DOORS.get((current_room, direction))
     if next_room is None:
         print(f"You cannot go {direction}. There is only a wall.")
         return
-    if required_item is not None and required_item not in state["inventory"]:
-        print(f"The door is locked. You need a {required_item}.")
+    lock = LOCKED_DOORS.get((current_room, direction))
+    if lock is not None and not lock(state["inventory"]):
+        print("The door is locked. Something must open it.")
         return
     state["current_room"] = next_room
     print(state["rooms"][next_room]["description"])

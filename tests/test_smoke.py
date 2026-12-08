@@ -63,7 +63,7 @@ def test_library_door_needs_the_key(monkeypatch, capsys):
         "go north",
     ]
     output = run_game(monkeypatch, capsys, ["ana", "0", *commands, "quit", "boo", "1"])
-    assert output.count("The door is locked. You need a key.") == 1
+    assert output.count("The door is locked. Something must open it.") == 1
     assert output.index("You take the key.") < output.index(LIBRARY)
 
 
