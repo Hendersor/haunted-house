@@ -44,6 +44,7 @@ def take_item(state, item):
 def show_inventory(inventory):
     if not inventory:
         print("You carry nothing.")
+        return
     for carried_item in sorted(inventory):
         print(f"  - {carried_item}")
 
