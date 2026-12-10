@@ -8,7 +8,10 @@ from haunted_house.commands import (
     show_inventory,
     take_item,
 )
+from haunted_house.diary import read_diary_page
+from haunted_house.prompts import ask_number
 from haunted_house.rooms import new_game
+from haunted_house.save import load_game, save_game
 
 GAME_TITLE = "The Haunted House"
 MINUTES_PER_CANDLE = 45
@@ -23,9 +26,11 @@ def main():
     initial = player_name[0]
     print(f"Hey, {player_name}. The door slams shut behind you...")
 
-    candles, sanity = 3, 100.0
+    candles, sanity = 0, 100.0
 
-    extra_candles = int(input("How many extra candles did you bring? "))
+    extra_candles = ask_number(
+        "How many extra candles did you bring? (0-5): ", int, 0, 5
+    )
     candles += extra_candles
     for candle_number in range(1, candles + 1):
         print(f"You light candle {candle_number}...")
@@ -66,6 +71,17 @@ def main():
                     show_inventory(state["inventory"])
                 case ["history"]:
                     show_history(state["history"])
+                case ["read"]:
+                    if "book" not in state["inventory"]:
+                        print("You have nothing to read.")
+                    else:
+                        page = read_diary_page(len(state["history"]))
+                        print(f"The book opens by itself: '{page}'")
+                case ["save"]:
+                    save_game(state)
+                case ["load"]:
+                    load_game(state)
+                    print(state["rooms"][state["current_room"]]["description"])
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:
@@ -78,7 +94,7 @@ def main():
     print(f"Did you speak: {bool(whisper)}")
     ghost_name = player_name.upper().replace("O", "0")[::-1]
     print(f"Your ghost name is {ghost_name}")
-    scared_level = float(input("How scared are you? (0-10): "))
+    scared_level = ask_number("How scared are you? (0-10): ", float, 0, 10)
     sanity -= scared_level
     print(f"Sanity: {round(sanity, 1)}")
 
