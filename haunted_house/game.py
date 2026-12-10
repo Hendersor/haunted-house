@@ -11,6 +11,7 @@ from haunted_house.commands import (
 from haunted_house.diary import read_diary_page
 from haunted_house.prompts import ask_number
 from haunted_house.rooms import new_game
+from haunted_house.save import load_game, save_game
 
 GAME_TITLE = "The Haunted House"
 MINUTES_PER_CANDLE = 45
@@ -76,6 +77,11 @@ def main():
                     else:
                         page = read_diary_page(len(state["history"]))
                         print(f"The book opens by itself: '{page}'")
+                case ["save"]:
+                    save_game(state)
+                case ["load"]:
+                    load_game(state)
+                    print(state["rooms"][state["current_room"]]["description"])
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:
