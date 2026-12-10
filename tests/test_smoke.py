@@ -116,9 +116,10 @@ def test_no_light_blocks_movement(monkeypatch, capsys):
     assert "Your candles won't last long" in output
 
 
-def test_negative_candles_mean_no_light(monkeypatch, capsys):
+def test_negative_candles_are_rejected(monkeypatch, capsys):
     commands = ["go north", "quit"]
     output = run_game(monkeypatch, capsys, ["ana", "-5", "0", *commands, "boo", "1"])
+    assert "Choose a number between 0 and 5." in output
     assert "It is pitch black. You cannot move." in output
     assert CORRIDOR not in output
 
