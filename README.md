@@ -19,10 +19,11 @@ Bring between 0 and 5 candles. With 0 candles the house is pitch black and you c
 
 ## Known limitations
 
-- `savegame.json` is written in the folder you run the game from, so run it from the project root.
+- `savegame.json` is written in the folder you run the game from, so run it from the project root (with Docker it goes to the `haunted-saves` volume).
 - In the dark (0 candles) every command except `quit` is blocked, including `save` and `load`.
 - If writing the save file fails (for example, a read-only folder), the game stops with an error.
 - `walk` is replaced inside any word, so a word like `walkway` would become `goway`.
+- The Docker image runs as root and uses the floating `python:3.14-slim` tag instead of an exact version.
 
 ## Stack
 
@@ -45,6 +46,15 @@ Bring between 0 and 5 candles. With 0 candles the house is pitch black and you c
    ```
    git config core.hooksPath .githooks
    ```
+
+## Play with Docker
+
+Build the image once, then play. The `haunted-saves` volume keeps `savegame.json` between games:
+
+```
+docker build -t haunted-house .
+docker run -it --rm -v haunted-saves:/saves haunted-house
+```
 
 ## Commands
 
