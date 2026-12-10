@@ -23,6 +23,7 @@ Bring between 0 and 5 candles. With 0 candles the house is pitch black and you c
 - In the dark (0 candles) every command except `quit` is blocked, including `save` and `load`.
 - If writing the save file fails (for example, a read-only folder), the game stops with an error.
 - `walk` is replaced inside any word, so a word like `walkway` would become `goway`.
+- The Docker image runs as root and uses the floating `python:3.14-slim` tag instead of an exact version.
 
 ## Stack
 

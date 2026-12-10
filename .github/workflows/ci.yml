@@ -68,6 +68,7 @@ jobs:
 
       - name: Smoke test Docker image
         run: |
+          set -o pipefail
           printf 'ana\n1\nlook\nquit\nboo\n1\n' \
             | docker run --rm -i haunted-house \
-            | grep "The house falls silent."
+            | grep "Turns in the house: 1"
