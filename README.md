@@ -1,6 +1,28 @@
 # Haunted House
 
-A text adventure for the terminal. Explore a haunted house room by room, pick up items, use them to open locked doors, and save your game to come back later.
+A text adventure for the terminal. Explore a haunted house room by room, pick up items, use them to open locked doors, read the ghost's diary, and save your game to come back later.
+
+## How to play
+
+Bring between 0 and 5 candles. With 0 candles the house is pitch black and you cannot move.
+
+| Command | What it does |
+| --- | --- |
+| `go <direction>` | Move north, south, east or west (`walk` works too) |
+| `look` | Describe the room, its exits and its items |
+| `take <item>` | Pick up an item in the room |
+| `inventory` | Show what you carry |
+| `read` | Read the ghost's diary, if you have the book |
+| `history` | Show your last five commands |
+| `save` / `load` | Save the game to `savegame.json` or load it |
+| `quit` | Leave the house |
+
+## Known limitations
+
+- `savegame.json` is written in the folder you run the game from, so run it from the project root.
+- In the dark (0 candles) every command except `quit` is blocked, including `save` and `load`.
+- If writing the save file fails (for example, a read-only folder), the game stops with an error.
+- `walk` is replaced inside any word, so a word like `walkway` would become `goway`.
 
 ## Stack
 

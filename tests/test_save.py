@@ -47,3 +47,21 @@ def test_load_a_damaged_save_keeps_the_game(tmp_path, capsys):
     load_game(state, save_path)
     assert state["current_room"] == "hall"
     assert "The saved game is damaged." in capsys.readouterr().out
+
+
+def test_load_rejects_valid_json_with_wrong_data(tmp_path, capsys):
+    bad_saves = [
+        "{}",
+        "[]",
+        '{"current_room": "attic", "inventory": [], "history": [], "room_items": {}}',
+        '{"current_room": "kitchen", "inventory": ["key"], "history": [],'
+        ' "room_items": {"attic": []}}',
+    ]
+    for content in bad_saves:
+        save_path = tmp_path / "savegame.json"
+        save_path.write_text(content, encoding="utf-8")
+        state = new_game()
+        load_game(state, save_path)
+        assert state["current_room"] == "hall"
+        assert state["inventory"] == set()
+        assert "The saved game is damaged." in capsys.readouterr().out
