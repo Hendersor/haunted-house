@@ -62,3 +62,12 @@ jobs:
 
       - name: Test
         run: uv run pytest
+
+      - name: Build Docker image
+        run: docker build -t haunted-house .
+
+      - name: Smoke test Docker image
+        run: |
+          printf 'ana\n1\nlook\nquit\nboo\n1\n' \
+            | docker run --rm -i haunted-house \
+            | grep "The house falls silent."
