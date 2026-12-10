@@ -5,5 +5,7 @@ WORKDIR /app
 COPY main.py ./
 COPY haunted_house/ haunted_house/
 
-CMD ["python", "main.py"]
+WORKDIR /saves
+
+CMD ["python", "/app/main.py"]
 
