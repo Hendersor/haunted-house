@@ -8,6 +8,7 @@ from haunted_house.commands import (
     show_inventory,
     take_item,
 )
+from haunted_house.diary import read_diary_page
 from haunted_house.prompts import ask_number
 from haunted_house.rooms import new_game
 
@@ -69,6 +70,12 @@ def main():
                     show_inventory(state["inventory"])
                 case ["history"]:
                     show_history(state["history"])
+                case ["read"]:
+                    if "book" not in state["inventory"]:
+                        print("You have nothing to read.")
+                    else:
+                        page = read_diary_page(len(state["history"]))
+                        print(f"The book opens by itself: '{page}'")
                 case ["exit"]:
                     print("You try to leave, but the door is locked.")
                 case _:

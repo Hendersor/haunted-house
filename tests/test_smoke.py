@@ -131,3 +131,19 @@ def test_history_shows_last_five_commands(monkeypatch, capsys):
     assert "  - take key\n  - go west\n  - go north\n  - history" in output
     assert "  - go east\n" not in output.split("Your last commands")[1]
     assert "You looked around 2 times." in output
+
+
+def test_read_needs_the_book(monkeypatch, capsys):
+    commands = [
+        "read",
+        "go east",
+        "take key",
+        "go west",
+        "go north",
+        "go north",
+        "take book",
+        "read",
+    ]
+    output = run_game(monkeypatch, capsys, ["ana", "1", *commands, "quit", "boo", "1"])
+    assert "You have nothing to read." in output
+    assert "The book opens by itself: 'Day" in output
