@@ -49,7 +49,15 @@ Bring between 0 and 5 candles. With 0 candles the house is pitch black and you c
 
 ## Play with Docker
 
-Build the image once, then play. The `haunted-saves` volume keeps `savegame.json` between games:
+Every merge to `main` publishes the image to GitHub Container Registry, so you can play without cloning the repository. The `haunted-saves` volume keeps `savegame.json` between games:
+
+```
+docker run -it --rm -v haunted-saves:/saves ghcr.io/hendersor/haunted-house
+```
+
+Docker keeps the image it already downloaded. Run `docker pull ghcr.io/hendersor/haunted-house` to get the latest version. Each version is also tagged with the first seven characters of its commit.
+
+To build the image yourself instead:
 
 ```
 docker build -t haunted-house .
